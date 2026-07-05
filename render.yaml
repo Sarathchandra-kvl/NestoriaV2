@@ -1,7 +1,7 @@
 services:
   # ---------------- Backend API ----------------
   - type: web
-    name: nestoria-backend
+    name: nestoria-v2-backend
     runtime: node
     plan: free
     region: oregon
@@ -16,11 +16,11 @@ services:
         value: 5000
 
       # Postgres (Render-managed)
-      - { key: DB_HOST,     fromDatabase: { name: nestoria-db, property: host } }
-      - { key: DB_PORT,     fromDatabase: { name: nestoria-db, property: port } }
-      - { key: DB_NAME,     fromDatabase: { name: nestoria-db, property: database } }
-      - { key: DB_USER,     fromDatabase: { name: nestoria-db, property: user } }
-      - { key: DB_PASSWORD, fromDatabase: { name: nestoria-db, property: password } }
+      - { key: DB_HOST,     fromDatabase: { name: nestoria-v2-db, property: host } }
+      - { key: DB_PORT,     fromDatabase: { name: nestoria-v2-db, property: port } }
+      - { key: DB_NAME,     fromDatabase: { name: nestoria-v2-db, property: database } }
+      - { key: DB_USER,     fromDatabase: { name: nestoria-v2-db, property: user } }
+      - { key: DB_PASSWORD, fromDatabase: { name: nestoria-v2-db, property: password } }
       - { key: DB_SSL,      value: "true" }
 
       - key: JWT_SECRET
@@ -37,11 +37,11 @@ services:
       - { key: GOOGLE_CLIENT_ID,            sync: false }
 
       - key: CORS_ORIGIN
-        value: https://nestoria-frontend.onrender.com
+        value: https://nestoria-v2-frontend.onrender.com
 
   # ---------------- Frontend (Vite SPA) ----------------
   - type: web
-    name: nestoria-frontend
+    name: nestoria-v2-frontend
     runtime: static
     buildCommand: cd frontend && npm install && npm run build
     staticPublishPath: ./frontend/build
@@ -54,12 +54,12 @@ services:
       - { path: /*, name: Referrer-Policy,        value: strict-origin-when-cross-origin }
     envVars:
       - key: VITE_API_URL
-        value: https://nestoria-backend.onrender.com/api
+        value: https://nestoria-v2-backend.onrender.com/api
       - { key: VITE_GOOGLE_CLIENT_ID, sync: false }
 
 # ---------------- PostgreSQL ----------------
 databases:
-  - name: nestoria-db
+  - name: nestoria-v2-db
     databaseName: nestoria
     plan: free
     region: oregon
