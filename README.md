@@ -1,8 +1,8 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)"  srcset="docs/logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/logo-light.png">
-    <img alt="Nestoria" src="docs/logo-light.png" width="320">
+    <source media="(prefers-color-scheme: dark)"  srcset="frontend/public/logo.png">
+    <source media="(prefers-color-scheme: light)" srcset="frontend/public/logo-light.png">
+    <img alt="Nestoria" src="frontend/public/logo-light.png" width="320">
   </picture>
 </h1>
 
