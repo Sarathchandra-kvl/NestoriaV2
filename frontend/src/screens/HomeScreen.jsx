@@ -9,8 +9,9 @@ import { hotelsAPI } from '../lib/api.js';
 import { JOURNAL_POSTS } from '../lib/content.js';
 import { useSavedHotels } from '../hooks/useSavedHotels.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import FullScreenLoader from '../components/FullScreenLoader.jsx';
 
-const JOURNAL = JOURNAL_POSTS.slice(0, 3);
+const JOURNAL = JOURNAL_POSTS;
 
 export default function HomeScreen() {
   const navigate = useNavigate();
@@ -33,6 +34,18 @@ export default function HomeScreen() {
     queryKey: ['hotels', 'featured'],
     queryFn: () => hotelsAPI.search({ sort: 'score' }).then((d) => d.hotels.slice(0, 4)),
   });
+  const heroQ = useQuery({
+    queryKey: ['hotels', 'hero', 'kashmir-zenith'],
+    queryFn: () => hotelsAPI.detail('kashmir-zenith').then((d) => d.hotel),
+  });
+  const statsQ = useQuery({
+    queryKey: ['stats'],
+    queryFn: () => hotelsAPI.stats(),
+  });
+
+  if (featuredQ.isLoading || destinationsQ.isLoading || heroQ.isLoading || statsQ.isLoading) {
+    return <FullScreenLoader />;
+  }
 
   const goSearch = (q) => {
     const params = new URLSearchParams();
@@ -45,70 +58,53 @@ export default function HomeScreen() {
 
   return (
     <div>
-      {/* HERO */}
-      <section className="hero">
+      {/* DRIBBBLE HERO */}
+      <section className="dribbble-hero">
         <div className="container-wide">
-          <div className="hero-grid">
-            <div className="fade-up">
-              <div className="hero-eyebrow">
-                <span className="hero-eyebrow-line" />
-                <span className="eyebrow">A Journal of Stays · Issue 12</span>
+          <div className="dribbble-container">
+            <div className="dribbble-left">
+              <h1 className="h-display" style={{fontSize: 'clamp(36px, 4.5vw, 54px)', lineHeight: 1.05}}>Discover Your<br/>Sanctuary</h1>
+              <p className="mt-2" style={{fontWeight: 600, fontSize: 16}}>Thoughtfully curated for the quiet moments.</p>
+              
+              <div className="dribbble-desc-row mt-4">
+                <p style={{fontSize: 14}}>We handpick distinctive properties designed for those who appreciate the subtleties of exceptional architecture and profound stillness.</p>
+                <Link to="/hotels" className="btn btn-primary" style={{borderRadius: 999, padding: '10px 20px'}}>Explore ↗</Link>
               </div>
-              <h1 className="h-display hero-title">
-                Stays for the<br/>
-                <em>quietly curious.</em>
-              </h1>
-              <p className="hero-sub">
-                Hand-picked houses, lodges and retreats across India — chosen for the kind of details that make a stay actually memorable.
-              </p>
-              <SearchBar onSubmit={goSearch} />
-              <div className="row mt-6" style={{ gap: 24, flexWrap: 'wrap' }}>
-                <span className="eyebrow">Popular —</span>
-                {['Udaipur','Goa','Coorg','Munnar','Auroville'].map((p) => (
-                  <a key={p} href="#" onClick={(e) => { e.preventDefault(); goSearch({ location: p }); }}
-                     style={{ fontSize: 13, borderBottom: '1px solid var(--line-strong)', paddingBottom: 1, color: 'var(--ink-2)' }}>
-                    {p}
-                  </a>
-                ))}
+              
+              <div className="dribbble-stats mt-6">
+                <div><div className="stat-num" style={{fontSize: 24}}>{statsQ.data?.hotels_count ?? '—'}</div><div className="stat-label">Curated stays</div></div>
+                <div><div className="stat-num" style={{fontSize: 24}}>{statsQ.data?.destinations_count ?? '—'}</div><div className="stat-label">Destinations</div></div>
+                <div><div className="stat-num" style={{fontSize: 24}}>4.8<span style={{fontSize:14,opacity:.5}}>/5</span></div><div className="stat-label">Average rating</div></div>
               </div>
-            </div>
-            <div className="fade-up d2">
-              {(() => {
-                const cover = featuredQ.data?.[0];
-                return (
-                  <Link
-                    to={cover ? `/hotel/${cover.slug}` : '/hotels'}
-                    className="hero-image-frame"
-                    style={{ display: 'block' }}
-                  >
-                    <Photo hue={cover?.hue || 'dusk'} src={cover?.hero_image_url} alt={cover?.name || ''} />
-                    <div className="hero-photo-meta">
-                      <div>
-                        <div className="serif" style={{ fontSize: 22, lineHeight: 1.1 }}>
-                          {cover?.name || 'The Marigold House'}
-                        </div>
-                        <div className="mono mt-2">
-                          {cover ? `${cover.city} · ${cover.region}` : 'Udaipur · Rajasthan'}
-                        </div>
-                      </div>
-                      <div className="mono">№ 01 / {featuredQ.data?.length || 8}</div>
-                    </div>
-                  </Link>
-                );
-              })()}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* STATS */}
-      <section className="stats">
-        <div className="container-wide">
-          <div className="stats-grid">
-            <div><div className="stat-num">{featuredQ.data ? '8+' : '—'}</div><div className="stat-label">Curated stays</div></div>
-            <div><div className="stat-num">{destinationsQ.data?.length ?? '—'}</div><div className="stat-label">Destinations</div></div>
-            <div><div className="stat-num">4.8<span style={{fontSize:24,opacity:.5}}>/5</span></div><div className="stat-label">Average guest score</div></div>
-            <div><div className="stat-num">2024</div><div className="stat-label">Year founded</div></div>
+              {/* Small floating card at bottom left */}
+              <Link to={featuredQ.data?.[1] ? `/hotel/${featuredQ.data[1].slug}` : '/hotels'} className="dribbble-small-card" style={{marginTop: 'var(--space-4)'}}>
+                <img src={featuredQ.data?.[1]?.hero_image_url || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800'} alt="Secondary property" style={{height: 100}} />
+                <div className="dribbble-small-card-label" style={{top: 12, left: 12, padding: '2px 8px'}}>
+                  {featuredQ.data?.[1] ? `${featuredQ.data[1].city}, ${featuredQ.data[1].region}` : 'Vancouver, Canada'}
+                </div>
+                <div className="mt-2 row" style={{justifyContent: 'space-between', padding: '0 8px'}}>
+                  <span style={{fontSize: 12, fontWeight: 500}}>Popular</span>
+                  <span style={{fontSize: 11, color: 'var(--ink-2)'}}>★★★★★</span>
+                </div>
+              </Link>
+            </div>
+
+            <div className="dribbble-right">
+              {heroQ.data && (
+                <Photo src={heroQ.data.hero_image_url} alt={heroQ.data.name} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+              )}
+              
+              <div className="dribbble-top-overlay" style={{position: 'absolute', top: 'var(--space-5)', left: 'var(--space-5)', display: 'flex', justifyContent: 'flex-start'}}>
+                <p style={{fontSize: 15, fontWeight: 500, color: '#FFFFFF', textShadow: '0 2px 4px rgba(0,0,0,0.5)', maxWidth: '350px', textAlign: 'left'}}>
+                  Step into spaces designed to slow time. Each home is chosen not just for its beauty, but for the profound sense of peace it offers.
+                </p>
+              </div>
+
+              <div className="dribbble-search-overlay">
+                <SearchBar onSubmit={goSearch} />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -118,9 +114,9 @@ export default function HomeScreen() {
         <div className="container-wide">
           <div className="section-head">
             <div className="section-title">
-              <div className="eyebrow mb-3">— Destinations</div>
-              <h2 className="h-1">Where to begin.</h2>
-              <p className="section-sub">From the Thar to the Konkan. Five regions, five very different mornings.</p>
+              <div className="eyebrow mb-3">— Journeys</div>
+              <h2 className="h-1">Find your horizon.</h2>
+              <p className="section-sub">From misty highland trails to the edge of the Arabian Sea. Distinct landscapes, entirely new beginnings.</p>
             </div>
             <button className="btn btn-ghost btn-sm" onClick={() => navigate('/hotels')}>
               All destinations <Icon name="arrow-right" size={14} />
@@ -148,19 +144,17 @@ export default function HomeScreen() {
         <div className="container-wide">
           <div className="section-head">
             <div className="section-title">
-              <div className="eyebrow mb-3">— Editor's Picks</div>
-              <h2 className="h-1">This month's most-talked-about stays.</h2>
+              <div className="eyebrow mb-3">— Handpicked</div>
+              <h2 className="h-1">Spaces that left a lasting impression.</h2>
             </div>
             <button className="btn btn-ghost btn-sm" onClick={() => navigate('/hotels')}>
               View all stays <Icon name="arrow-right" size={14} />
             </button>
           </div>
           <div className="hotel-grid">
-            {featuredQ.isLoading
-              ? Array.from({ length: 4 }).map((_, i) => <div key={i} className="hcard"><div className="hcard-img" /><div className="hcard-body"><div className="hcard-name" style={{opacity:.4}}>Loading…</div></div></div>)
-              : (featuredQ.data || []).map((h) => (
-                  <HotelCard key={h.id} hotel={h} saved={isSaved(h.id)} onSave={() => onSave(h.id)} />
-                ))}
+            {(featuredQ.data || []).map((h) => (
+              <HotelCard key={h.id} hotel={h} saved={isSaved(h.id)} onSave={() => onSave(h.id)} />
+            ))}
           </div>
         </div>
       </section>
@@ -171,19 +165,22 @@ export default function HomeScreen() {
           <div className="section-head">
             <div className="section-title">
               <div className="eyebrow mb-3">— The Journal</div>
-              <h2 className="h-1">Field notes from the road.</h2>
+              <h2 className="h-1">Stories from the quiet edges of the map.</h2>
             </div>
           </div>
-          <div className="journal-grid">
+          <div className="journal-gif-grid">
             {JOURNAL.map((j) => (
-              <Link key={j.slug} to={`/journal/${j.slug}`} className="dest-card" style={{ cursor: 'pointer' }}>
-                <Photo hue={j.hue} src={j.src} alt={j.title} />
-                <div className="dest-card-info">
-                  <div style={{ maxWidth: '78%' }}>
-                    <div className="dest-meta mb-2">{j.dest.toUpperCase()} · {j.read.toUpperCase()} READ</div>
-                    <div className="serif" style={{ fontSize: 22, lineHeight: 1.15, color: 'white' }}>{j.title}</div>
+              <Link key={j.slug} to={`/journal/${j.slug}`} className="journal-gif-card">
+                <div className="journal-gif-inner">
+                  <img className="journal-static" src={j.src} alt={j.title} />
+                  <img className="journal-animated" src={j.gif} alt={j.title} />
+                </div>
+                <div className="journal-gif-overlay">
+                  <div className="dest-meta mb-1" style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11 }}>
+                    {j.dest.toUpperCase()} · {j.read.toUpperCase()} READ
                   </div>
-                  <Icon name="arrow-up-right" size={20} />
+                  <div className="serif" style={{ fontSize: 18, lineHeight: 1.2, color: 'white', fontWeight: 500 }}>{j.title}</div>
+                  <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', marginTop: 6 }}>{j.excerpt}</div>
                 </div>
               </Link>
             ))}
@@ -196,10 +193,10 @@ export default function HomeScreen() {
         <div className="container-wide">
           <div className="card cta-card">
             <div>
-              <div className="eyebrow mb-3">— For Hosts</div>
-              <h2 className="h-1" style={{ maxWidth: 580 }}>If you've built something quiet and good, we'd like to meet you.</h2>
+              <div className="eyebrow mb-3">— Join the Collection</div>
+              <h2 className="h-1" style={{ maxWidth: 580 }}>If your space tells a story of craft and care, we’d love to see it.</h2>
               <p className="section-sub mt-3" style={{ maxWidth: 480 }}>
-                Nestoria works with independent hoteliers and homeowners who care about hospitality as a craft. No mass listings. No race to the bottom.
+                We partner with visionary hosts who view hospitality as an art form. We don't do volume; we do exceptional.
               </p>
             </div>
             <div className="stack" style={{ '--gap': '12px' }}>

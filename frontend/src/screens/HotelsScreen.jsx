@@ -9,6 +9,7 @@ import Icon from '../components/Icon.jsx';
 import Stepper from '../components/Stepper.jsx';
 import { hotelsAPI } from '../lib/api.js';
 import { useSavedHotels } from '../hooks/useSavedHotels.js';
+import FullScreenLoader from '../components/FullScreenLoader.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const AMENITY_OPTIONS = [
@@ -78,6 +79,7 @@ export default function HotelsScreen() {
     queryKey: ['hotels', apiParams],
     queryFn: () => hotelsAPI.search(apiParams).then((d) => d.hotels),
   });
+
 
   const regions = useMemo(
     () => Array.from(new Set((data || []).map((h) => h.region).filter(Boolean))),
@@ -184,13 +186,15 @@ export default function HotelsScreen() {
     </>
   );
 
+  if (isLoading) return <FullScreenLoader />;
+
   return (
     <div className="container-wide" style={{ paddingTop: 36, paddingBottom: 80 }}>
       <div className="mb-8">
-        <div className="eyebrow mb-3">— {location ? `Search · ${location}` : 'All stays'}</div>
+        <div className="eyebrow mb-3">— {location ? `Search · ${location}` : 'The Collection'}</div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 24, flexWrap: 'wrap' }}>
           <h1 className="h-1">
-            {isLoading ? '…' : filtered.length} stays{location ? ` in ${location}` : ' across India'}.
+            {isLoading ? '…' : filtered.length} {location ? `stays in ${location}` : 'properties in the collection'}.
           </h1>
           <button className="btn btn-ghost btn-sm" onClick={() => setShowSearch((s) => !s)}>
             <Icon name="search" size={14} /> Refine search
@@ -216,7 +220,7 @@ export default function HotelsScreen() {
       </div>
 
       <div className="list-shell">
-        <aside className="filters">
+        <aside className="filters card-flat hide-mobile" style={{ position: 'sticky', top: 100, alignSelf: 'start', padding: 24, background: 'var(--bg-elev)', border: '1px solid var(--line)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', zIndex: 10 }}>
           {FiltersBody}
           <div className="filter-block" style={{ borderBottom: 0 }}>
             <button className="btn btn-ghost btn-sm" style={{ width: '100%' }}
@@ -238,8 +242,8 @@ export default function HotelsScreen() {
 
           {!isLoading && filtered.length === 0 ? (
             <div className="card-flat" style={{ padding: 'var(--space-6)', textAlign: 'center' }}>
-              <div className="serif" style={{ fontSize: 32 }}>Nothing here yet.</div>
-              <p className="text-muted mt-3">No stays match those filters. Try widening the price range or removing a region.</p>
+              <div className="serif" style={{ fontSize: 32 }}>No properties found.</div>
+              <p className="text-muted mt-3">Our collection is small by design. Adjust your filters to explore available stays.</p>
             </div>
           ) : (
             <div className="hotel-grid">

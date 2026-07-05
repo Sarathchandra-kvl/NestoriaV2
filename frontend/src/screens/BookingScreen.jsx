@@ -110,8 +110,8 @@ export default function BookingScreen() {
   if (user?.role === 'host') {
     return (
       <div className="container" style={{ padding: '120px 0', textAlign: 'center', maxWidth: 720 }}>
-        <h2 className="h-2">Hosts can't book stays.</h2>
-        <p className="text-muted mt-3">Bookings are made from a customer account. Sign out and sign in (or sign up) as a traveller to continue.</p>
+        <h2 className="h-2">Hosts cannot reserve properties.</h2>
+        <p className="text-muted mt-3">Reservations must be made from a guest account. Please sign out and sign in as a traveller to proceed.</p>
         <button className="btn btn-primary mt-6" onClick={() => { logout(); navigate('/login'); }}>Sign out</button>
       </div>
     );
@@ -120,9 +120,9 @@ export default function BookingScreen() {
   if (!roomId || !checkin || !checkout) {
     return (
       <div className="container" style={{ padding: '120px 0', textAlign: 'center', maxWidth: 800 }}>
-        <h2 className="h-2">Pick a stay first.</h2>
-        <p className="text-muted mt-3">Choose a hotel and dates, then we can take it from here.</p>
-        <button className="btn btn-primary mt-6" onClick={() => navigate('/hotels')}>Browse stays</button>
+        <h2 className="h-2">Select a property.</h2>
+        <p className="text-muted mt-3">Choose a property and your dates to begin the reservation process.</p>
+        <button className="btn btn-primary mt-6" onClick={() => navigate('/hotels')}>Explore collection</button>
       </div>
     );
   }
@@ -146,7 +146,7 @@ export default function BookingScreen() {
       <button onClick={() => navigate(`/hotel/${hotel.slug}`)} className="text-muted mb-4" style={{ fontSize: 13 }}>
         ← Back to {hotel.name}
       </button>
-      <h1 className="h-1 mb-6">Reserve your stay.</h1>
+      <h1 className="h-1 mb-6">Complete your reservation.</h1>
 
       <div className="book-steps">
         {steps.map((s, i) => (
@@ -164,7 +164,7 @@ export default function BookingScreen() {
         <main className="card-flat" style={{ padding: 'var(--space-5)' }}>
           {step === 0 && (
             <div className="fade-up">
-              <h2 className="h-3 mb-4">Who's staying?</h2>
+              <h2 className="h-3 mb-4">Guest details</h2>
               <div className="form-row-2">
                 <div className="field"><label className="field-label">Full name</label>
                   <input className="input" value={form.fullName} onChange={(e) => upd('fullName', e.target.value)} /></div>
@@ -180,15 +180,15 @@ export default function BookingScreen() {
                   </select></div>
               </div>
               <div className="field mt-4">
-                <label className="field-label">Anything we should know?</label>
+                <label className="field-label">Special requests</label>
                 <textarea className="input" rows={3} value={form.note} onChange={(e) => upd('note', e.target.value)}
-                          placeholder="Dietary needs, anniversaries, arrival quirks..." />
+                          placeholder="Dietary requirements, special occasions, or arrival details." />
               </div>
 
               <div className="row mt-8" style={{ justifyContent: 'space-between' }}>
                 <button className="btn btn-ghost" onClick={() => navigate(`/hotel/${hotel.slug}`)}>Back</button>
                 <button className="btn btn-primary btn-lg" onClick={() => setStep(1)} disabled={!form.fullName || !form.email}>
-                  Continue to payment <Icon name="arrow-right" size={14} />
+                  Proceed to payment <Icon name="arrow-right" size={14} />
                 </button>
               </div>
             </div>
@@ -196,7 +196,7 @@ export default function BookingScreen() {
 
           {step === 1 && (
             <div className="fade-up">
-              <h2 className="h-3 mb-4">Payment method</h2>
+              <h2 className="h-3 mb-4">Payment details</h2>
               <div className="row mb-4" style={{ gap: 8 }}>
                 {['card','upi','paylater'].map((m) => (
                   <button key={m} className={`chip ${form.method === m ? 'is-active' : ''}`} onClick={() => upd('method', m)}>
@@ -292,33 +292,35 @@ export default function BookingScreen() {
           )}
         </main>
 
-        <aside className="summary" style={{ position: 'sticky', top: 96 }}>
-          <div style={{ display: 'flex', gap: 12, paddingBottom: 16, borderBottom: '1px solid var(--line)', marginBottom: 16 }}>
-            <div style={{ width: 88, height: 88, borderRadius: 12, overflow: 'hidden', position: 'relative', flexShrink: 0 }}>
-              <Photo hue={hotel.hue} src={hotel.hero_image_url} />
-            </div>
-            <div>
-              <div className="serif" style={{ fontSize: 18, lineHeight: 1.15 }}>{hotel.name}</div>
-              <div className="text-muted mt-2" style={{ fontSize: 12 }}>{hotel.city}, {hotel.region}</div>
+        <aside className="summary card-flat" style={{ position: 'sticky', top: 96, padding: 0, overflow: 'hidden' }}>
+          <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+            <Photo hue={hotel.hue} src={hotel.hero_image_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 100%)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }} />
+          </div>
+          
+          <div style={{ position: 'relative', zIndex: 1, padding: 32, color: 'white' }}>
+            <div style={{ paddingBottom: 16, borderBottom: '1px solid rgba(255,255,255,0.2)', marginBottom: 16 }}>
+              <div className="serif" style={{ fontSize: 24, lineHeight: 1.15, color: 'white' }}>{hotel.name}</div>
+              <div className="mt-2" style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)' }}>{hotel.city}, {hotel.region}</div>
               {hotel.rating_avg > 0 && (
-                <div className="row mt-2" style={{ gap: 4 }}>
-                  <Icon name="star" size={11} style={{ color: 'var(--accent)' }} />
-                  <span style={{ fontSize: 12 }}>{Number(hotel.rating_avg).toFixed(1)} · {hotel.rating_count}</span>
+                <div className="row mt-2" style={{ gap: 4, color: 'white' }}>
+                  <Icon name="star" size={12} style={{ color: 'var(--accent)' }} />
+                  <span style={{ fontSize: 13 }}>{Number(hotel.rating_avg).toFixed(1)} · {hotel.rating_count} reviews</span>
                 </div>
               )}
             </div>
+
+            <div className="summary-row"><span style={{ color: 'rgba(255,255,255,0.85)' }}>Room</span><span className="text-mono" style={{ color: 'white' }}>{room.type}</span></div>
+            <div className="summary-row"><span style={{ color: 'rgba(255,255,255,0.85)' }}>Check-in</span><span className="text-mono" style={{ color: 'white' }}>{checkin}</span></div>
+            <div className="summary-row"><span style={{ color: 'rgba(255,255,255,0.85)' }}>Check-out</span><span className="text-mono" style={{ color: 'white' }}>{checkout}</span></div>
+            <div className="summary-row"><span style={{ color: 'rgba(255,255,255,0.85)' }}>Nights</span><span className="text-mono" style={{ color: 'white' }}>{nights}</span></div>
+            <div className="summary-row"><span style={{ color: 'rgba(255,255,255,0.85)' }}>Guests</span><span className="text-mono" style={{ color: 'white' }}>{guestsQ}</span></div>
+
+            <hr className="divider mt-4 mb-4" style={{ borderColor: 'rgba(255,255,255,0.2)' }} />
+            <div className="summary-row"><span style={{ color: 'rgba(255,255,255,0.85)' }}>Subtotal</span><span className="text-mono" style={{ color: 'white' }}>₹{subtotal.toLocaleString()}</span></div>
+            <div className="summary-row"><span style={{ color: 'rgba(255,255,255,0.85)' }}>Taxes</span><span className="text-mono" style={{ color: 'white' }}>₹{taxes.toLocaleString()}</span></div>
+            <div className="summary-row total mt-4"><span style={{ color: 'white' }}>Total</span><span className="text-mono" style={{ color: 'white' }}>₹{total.toLocaleString()}</span></div>
           </div>
-
-          <div className="summary-row"><span className="text-muted">Room</span><span className="text-mono">{room.type}</span></div>
-          <div className="summary-row"><span className="text-muted">Check-in</span><span className="text-mono">{checkin}</span></div>
-          <div className="summary-row"><span className="text-muted">Check-out</span><span className="text-mono">{checkout}</span></div>
-          <div className="summary-row"><span className="text-muted">Nights</span><span className="text-mono">{nights}</span></div>
-          <div className="summary-row"><span className="text-muted">Guests</span><span className="text-mono">{guestsQ}</span></div>
-
-          <hr className="divider mt-3 mb-3" />
-          <div className="summary-row"><span className="text-muted">Subtotal</span><span className="text-mono">₹{subtotal.toLocaleString()}</span></div>
-          <div className="summary-row"><span className="text-muted">Taxes</span><span className="text-mono">₹{taxes.toLocaleString()}</span></div>
-          <div className="summary-row total"><span>Total</span><span className="text-mono">₹{total.toLocaleString()}</span></div>
         </aside>
       </div>
 

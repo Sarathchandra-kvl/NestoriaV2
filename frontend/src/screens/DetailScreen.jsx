@@ -9,6 +9,7 @@ import HotelMap from '../components/HotelMap.jsx';
 import { hotelsAPI } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useSavedHotels } from '../hooks/useSavedHotels.js';
+import FullScreenLoader from '../components/FullScreenLoader.jsx';
 
 const HUES = ['warm', 'forest', 'ocean', 'dusk'];
 
@@ -70,7 +71,7 @@ export default function DetailScreen() {
     queryFn: () => hotelsAPI.detail(slug).then((d) => d.hotel),
   });
 
-  if (isLoading) return <div className="container-wide" style={{ padding: '120px 0', textAlign: 'center' }}><p className="text-muted">Loading…</p></div>;
+  if (isLoading) return <FullScreenLoader />;
   if (!data) return <div className="container-wide" style={{ padding: '120px 0', textAlign: 'center' }}><h2 className="h-2">Hotel not found</h2></div>;
 
   const hotel = data;
