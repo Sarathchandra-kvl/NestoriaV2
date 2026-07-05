@@ -62,7 +62,10 @@ async function runSqlFile(filename) {
   }
   console.log(`init-db: ${process.env.DB_NAME}@${process.env.DB_HOST}`);
   if (await tableExists('hotels')) {
-    console.log('init-db: schema present, nothing to do.');
+    console.log('init-db: schema present. Running update scripts just in case...');
+    await runSqlFile('005_seed_images.sql');
+    await runSqlFile('007_hotel_coords.sql');
+    console.log('init-db: updates applied.');
     await pool.end();
     return;
   }
