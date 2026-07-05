@@ -1617,3 +1617,7 @@ html, body { overflow-x: clip; }
   margin-top: 16px; padding-top: 12px;
   border-top: 1px solid var(--line);
 }
+
+*[id] {
+  scroll-margin-top: 100px;
+}
