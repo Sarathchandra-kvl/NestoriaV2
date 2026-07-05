@@ -1,8 +1,9 @@
 const router = require('express').Router();
 const { authenticate, requireHost } = require('../../middleware/auth');
-const { search, destinations, detail, create, update, remove } = require('./controller');
+const { search, destinations, stats, detail, create, update, remove } = require('./controller');
 
 router.get('/destinations', destinations);
+router.get('/stats',        stats);
 router.get('/',             search);
 router.get('/:slug',        detail);
 

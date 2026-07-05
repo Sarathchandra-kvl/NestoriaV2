@@ -34,6 +34,7 @@ export const authAPI = {
 export const hotelsAPI = {
   search:        (params) => api.get('/hotels', { params }).then((r) => r.data),
   destinations:  ()       => api.get('/hotels/destinations').then((r) => r.data),
+  stats:         ()       => api.get('/hotels/stats').then((r) => r.data),
   detail:        (slug)   => api.get(`/hotels/${slug}`).then((r) => r.data),
   create:        (body)   => api.post('/hotels', body).then((r) => r.data),
   update:        (id, body) => api.put(`/hotels/${id}`, body).then((r) => r.data),

@@ -178,4 +178,19 @@ const remove = asyncHandler(async (req, res) => {
   res.status(204).end();
 });
 
-module.exports = { search, destinations, detail, create, update, remove };
+// ---------- GET /hotels/stats ----------
+const stats = asyncHandler(async (req, res) => {
+  const { rows } = await pool.query(`
+    SELECT
+      (SELECT COUNT(*) FROM hotels) as hotels_count,
+      (SELECT COUNT(DISTINCT city) FROM hotels) as destinations_count,
+      (SELECT COUNT(DISTINCT customer_id) FROM hotel_reviews) as happy_customers
+  `);
+  res.json({
+    hotels_count: parseInt(rows[0].hotels_count, 10),
+    destinations_count: parseInt(rows[0].destinations_count, 10),
+    happy_customers: parseInt(rows[0].happy_customers, 10)
+  });
+});
+
+module.exports = { search, destinations, stats, detail, create, update, remove };

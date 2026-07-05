@@ -28,36 +28,30 @@ INSERT INTO amenities (key, label, icon) VALUES
 -- Hosts (3 hosts owning the 8 hotels)
 -- -------------------------------------------------------------
 INSERT INTO hosts (email, password_hash, full_name, phone, business_name, kyc_verified, superhost, profile_image_url) VALUES
-    ('vikram@marigold.in',  '$2b$10$R/BokQK3A3VqA6amtJlYUepO5dIf4x9e8ZHYZc9UOmiRXZSifX5CK', 'Vikram Singh',   '+919812345001', 'Marigold Hospitality',   TRUE, TRUE,  NULL),
-    ('priya@casapamparo.in','$2b$10$R/BokQK3A3VqA6amtJlYUepO5dIf4x9e8ZHYZc9UOmiRXZSifX5CK', 'Priya Fernandes','+919812345002', 'Pamparo Collective',     TRUE, FALSE, NULL),
-    ('arjun@cardamom.in',   '$2b$10$R/BokQK3A3VqA6amtJlYUepO5dIf4x9e8ZHYZc9UOmiRXZSifX5CK', 'Arjun Bopanna', '+919812345003', 'Western Ghats Hospitality',TRUE,TRUE, NULL);
+    ('rohan@alpineescapes.in',  '$2b$10$R/BokQK3A3VqA6amtJlYUepO5dIf4x9e8ZHYZc9UOmiRXZSifX5CK', 'Rohan Desai',   '+919812345001', 'Alpine Escapes',   TRUE, TRUE,  NULL),
+    ('ayesha@zenithretreats.in','$2b$10$R/BokQK3A3VqA6amtJlYUepO5dIf4x9e8ZHYZc9UOmiRXZSifX5CK', 'Ayesha Khan', '+919812345002', 'Zenith Retreats',     TRUE, FALSE, NULL),
+    ('kiran@canopylodges.in',   '$2b$10$R/BokQK3A3VqA6amtJlYUepO5dIf4x9e8ZHYZc9UOmiRXZSifX5CK', 'Kiran Kumar', '+919812345003', 'Canopy Lodges',TRUE,TRUE, NULL);
 
 -- -------------------------------------------------------------
 -- Hotels — mirror design's HOTELS array
 -- -------------------------------------------------------------
 INSERT INTO hotels (host_id, slug, name, region, city, address, description, checkin_time, checkout_time, phone, hue, badge) VALUES
-    (1, 'marigold-house',      'The Marigold House',     'Rajasthan', 'Udaipur',     '12 Lake Palace Road, Udaipur 313001',
+    (1, 'manali-glasshouse',      'The Alpine Observatory',     'Himachal Pradesh', 'Manali',     '12 Lake Palace Road, Udaipur 313001',
         'A restored 18th-century haveli overlooking Lake Pichola. Eight suites, an open-air courtyard restaurant, and a rooftop pool framed by hand-carved jharokhas.',
         '15:00', '11:00', '+91 294 555 0142', 'sand', 'Hand-picked'),
-    (1, 'aravali-retreat',     'Aravali Retreat',        'Rajasthan', 'Kumbhalgarh', 'Aravali Ridge, Kumbhalgarh 313325',
+    (1, 'pachmarhi-cliff',     'Satpura Edge Retreat',        'Madhya Pradesh', 'Pachmarhi', 'Aravali Ridge, Kumbhalgarh 313325',
         'A low-slung modernist retreat set into a pine ridge, three hours from Udaipur. Salt-water pool, observatory deck, plant-forward menu.',
         '14:00', '11:00', '+91 294 555 0188', 'forest', 'New'),
-    (2, 'casa-pamparo',        'Casa Pamparo',           'Goa',       'Assagao',     'House 412, Badem, Assagao 403507',
+    (2, 'kashmir-zenith',        'The Floating Zenith',           'Jammu and Kashmir',       'Srinagar',     'House 412, Badem, Assagao 403507',
         'Six-room Indo-Portuguese villa with a courtyard pool, secret garden bar, and a chef who runs the kitchen like a tasting menu.',
         '15:00', '11:00', '+91 832 555 0212', 'ocean', NULL),
-    (3, 'postcard-munnar',     'Postcard from Munnar',   'Kerala',    'Munnar',      'Pothamedu Estate, Munnar 685612',
+    (3, 'araku-retreat',     'Araku Canopy Lodge',   'Andhra Pradesh',    'Araku Valley',      'Pothamedu Estate, Munnar 685612',
         'Twelve cabins perched above a working tea estate. Wake to mist on the slopes; sleep to crickets.',
         '14:00', '10:30', '+91 4865 555 0301', 'forest', NULL),
-    (2, 'the-salt-house',      'The Salt House',         'Goa',       'Mandrem',     'Junas Waddo, Mandrem 403527',
+    (2, 'the-salt-house',      'Mandrem Saltwater House',         'Goa',       'Mandrem',     'Junas Waddo, Mandrem 403527',
         'A whitewashed beach house with five suites, an outdoor shower garden, and a saltwater plunge pool ten steps from the Arabian Sea.',
         '15:00', '11:00', '+91 832 555 0274', 'ocean', 'Hand-picked'),
-    (1, 'silk-route-inn',      'Silk Route Inn',         'Rajasthan', 'Jaisalmer',   'Inside Jaisalmer Fort, Jaisalmer 345001',
-        'Inside the living fort, a six-room guesthouse run by a third-generation family. Sandstone walls, brass details, a rooftop reading nook.',
-        '13:00', '11:00', '+91 2992 555 0411', 'sand', NULL),
-    (3, 'house-of-cardamom',   'House of Cardamom',      'Karnataka', 'Madikeri',    'Cardamom Estate, Madikeri 571201',
-        'A plantation bungalow set among coffee, pepper, and cardamom. Hand-carved Wallace beds, fireplaces in every room, dusk birdwatching.',
-        '14:00', '11:00', '+91 8272 555 0502', 'forest', NULL),
-    (3, 'indigo-lodge',        'Indigo Lodge',           'Tamil Nadu','Auroville',   'Bharat Nivas Road, Auroville 605101',
+    (3, 'ooty-lodge',        'Nilgiri Earth Lodge',           'Tamil Nadu','Ooty',   'Dodabetta Road, Ooty 643002',
         'Earth-bag architecture, a meditation pavilion, and an open kitchen that draws from the surrounding biodynamic farm.',
         '15:00', '11:00', '+91 413 555 0588', 'dusk', NULL);
 
@@ -81,16 +75,9 @@ INSERT INTO rooms (hotel_id, type, view, beds, size_sqm, price_per_night, hue) V
     -- Salt House (2)
     (5, 'Sea Suite',       'Arabian Sea',            'King bed',          44, 16200, 'ocean'),
     (5, 'Plunge Room',     'Garden plunge pool',     'Queen bed',         34, 12400, 'ocean'),
-    -- Silk Route Inn (2)
-    (6, 'Fort Room',       'Sandstone courtyard',    'Queen bed',         24,  7600, 'sand'),
-    (6, 'Rooftop Suite',   'Thar desert horizon',    'King bed',          38, 11200, 'sand'),
-    -- House of Cardamom (3)
-    (7, 'Wallace Room',    'Coffee estate',          'Queen bed',         30, 12400, 'forest'),
-    (7, 'Pepper Suite',    'Cardamom canopy',        'King bed',          42, 16800, 'forest'),
-    (7, 'Estate Bungalow', 'Private bungalow',       'King bed + lounge', 72, 28500, 'forest'),
-    -- Indigo Lodge (2)
-    (8, 'Earth Cabin',     'Meditation garden',      'Queen bed',         28,  8900, 'dusk'),
-    (8, 'Indigo Suite',    'Farm view',              'King bed',          40, 13400, 'dusk');
+    -- Ooty Lodge (2)
+    (6, 'Earth Cabin',     'Meditation garden',      'Queen bed',         28,  8900, 'dusk'),
+    (6, 'Indigo Suite',    'Farm view',              'King bed',          40, 13400, 'dusk');
 
 -- -------------------------------------------------------------
 -- Hotel ↔ Amenity junctions
@@ -99,35 +86,27 @@ INSERT INTO hotel_amenities (hotel_id, amenity_id)
 SELECT h.id, a.id
 FROM hotels h
 JOIN amenities a ON a.key = ANY(ARRAY['wifi','pool','spa','utensils','ac','car','concierge','coffee'])
-WHERE h.slug = 'marigold-house';
+WHERE h.slug = 'manali-glasshouse';
 
 INSERT INTO hotel_amenities (hotel_id, amenity_id)
 SELECT h.id, a.id FROM hotels h JOIN amenities a ON a.key = ANY(ARRAY['wifi','pool','spa','utensils','ac','car'])
-WHERE h.slug = 'aravali-retreat';
+WHERE h.slug = 'pachmarhi-cliff';
 
 INSERT INTO hotel_amenities (hotel_id, amenity_id)
 SELECT h.id, a.id FROM hotels h JOIN amenities a ON a.key = ANY(ARRAY['wifi','pool','utensils','ac','coffee','spa'])
-WHERE h.slug = 'casa-pamparo';
+WHERE h.slug = 'kashmir-zenith';
 
 INSERT INTO hotel_amenities (hotel_id, amenity_id)
 SELECT h.id, a.id FROM hotels h JOIN amenities a ON a.key = ANY(ARRAY['wifi','utensils','spa','car','coffee'])
-WHERE h.slug = 'postcard-munnar';
+WHERE h.slug = 'araku-retreat';
 
 INSERT INTO hotel_amenities (hotel_id, amenity_id)
 SELECT h.id, a.id FROM hotels h JOIN amenities a ON a.key = ANY(ARRAY['wifi','pool','utensils','ac','spa','concierge'])
 WHERE h.slug = 'the-salt-house';
 
 INSERT INTO hotel_amenities (hotel_id, amenity_id)
-SELECT h.id, a.id FROM hotels h JOIN amenities a ON a.key = ANY(ARRAY['wifi','utensils','ac','concierge'])
-WHERE h.slug = 'silk-route-inn';
-
-INSERT INTO hotel_amenities (hotel_id, amenity_id)
-SELECT h.id, a.id FROM hotels h JOIN amenities a ON a.key = ANY(ARRAY['wifi','utensils','spa','car','coffee','concierge'])
-WHERE h.slug = 'house-of-cardamom';
-
-INSERT INTO hotel_amenities (hotel_id, amenity_id)
 SELECT h.id, a.id FROM hotels h JOIN amenities a ON a.key = ANY(ARRAY['wifi','pool','utensils','spa','coffee'])
-WHERE h.slug = 'indigo-lodge';
+WHERE h.slug = 'ooty-lodge';
 
 -- Room amenities: every room gets wifi + ac, suites also get tv
 INSERT INTO room_amenities (room_id, amenity_id)
@@ -166,8 +145,8 @@ FROM generate_series(1, 50) i;
 INSERT INTO bookings (customer_id, room_id, hotel_id, checkin_date, checkout_date, guests, base_amount, tax_amount, total_amount, status, payment_status)
 SELECT
     1 + (i % 50)::int                                            AS customer_id,
-    1 + (i % 18)::int                                            AS room_id,
-    (SELECT hotel_id FROM rooms WHERE id = 1 + (i % 18)::int)    AS hotel_id,
+    1 + (i % 13)::int                                            AS room_id,
+    (SELECT hotel_id FROM rooms WHERE id = 1 + (i % 13)::int)    AS hotel_id,
     (CURRENT_DATE - ((i * 3) || ' days')::interval)::date        AS checkin_date,
     (CURRENT_DATE - ((i * 3 - 3 - (i % 4)) || ' days')::interval)::date AS checkout_date,
     1 + (i % 4),
@@ -179,15 +158,15 @@ SELECT
 FROM generate_series(1, 80) i
 CROSS JOIN LATERAL (
     SELECT (price_per_night * (3 + (i % 4)))::numeric AS amt
-    FROM rooms WHERE id = 1 + (i % 18)::int
+    FROM rooms WHERE id = 1 + (i % 13)::int
 ) base;
 
 -- A few future-dated bookings so the host dashboard "upcoming" view has data
 INSERT INTO bookings (customer_id, room_id, hotel_id, checkin_date, checkout_date, guests, base_amount, tax_amount, total_amount, status, payment_status)
 SELECT
     1 + (i % 50)::int,
-    1 + (i % 18)::int,
-    (SELECT hotel_id FROM rooms WHERE id = 1 + (i % 18)::int),
+    1 + (i % 13)::int,
+    (SELECT hotel_id FROM rooms WHERE id = 1 + (i % 13)::int),
     (CURRENT_DATE + ((i * 2) || ' days')::interval)::date,
     (CURRENT_DATE + ((i * 2 + 3) || ' days')::interval)::date,
     2,
@@ -199,7 +178,7 @@ SELECT
 FROM generate_series(1, 20) i
 CROSS JOIN LATERAL (
     SELECT (price_per_night * 3)::numeric AS amt
-    FROM rooms WHERE id = 1 + (i % 18)::int
+    FROM rooms WHERE id = 1 + (i % 13)::int
 ) base;
 
 -- -------------------------------------------------------------
@@ -212,15 +191,25 @@ SELECT
     b.id,
     (3.5 + (random() * 1.5))::numeric(2,1),
     (ARRAY[
-        'Felt restored after every evening on the veranda.',
-        'The staff remembered our names from the welcome and the rooftop dinner was unforgettable.',
-        'A place where the architecture does half the storytelling. The other half is the warmth of the family running it.',
-        'Quiet, intentional, and beautifully composed.',
-        'Wished we''d booked a week instead of three nights.',
-        'The light at sunrise is something I''ll think about for a while.',
-        'Tiny details — the linen, the morning coffee, the music — all perfectly considered.',
-        'The bar pours small, the kitchen pours generous. We were happy.'
-    ])[1 + (b.id % 8)],
+        'The absolute definition of peace. ', 
+        'Every detail was considered. ', 
+        'Exceptional hospitality. ', 
+        'Truly transformative experience. ', 
+        'A rare find. ', 
+        'Worth every penny. ', 
+        'A spectacular getaway. ', 
+        'Beyond our expectations. '
+    ])[1 + (b.id % 8)] ||
+    (ARRAY[
+        'The surroundings are magical.', 
+        'Quiet, pristine, and incredibly welcoming.', 
+        'We loved the architecture.', 
+        'The food was world-class.', 
+        'We will definitely be back next year.', 
+        'Highly recommended to anyone looking to unplug.', 
+        'The aesthetic blends perfectly with nature.', 
+        'The host made us feel like family.'
+    ])[1 + ((b.id * 3) % 8)],
     65 + (random() * 30)::int
 FROM bookings b
 WHERE b.status = 'completed'
@@ -233,12 +222,25 @@ SELECT
     b.id,
     (3.8 + (random() * 1.2))::numeric(2,1),
     (ARRAY[
-        'Bed worth flying for.',
-        'View did all the work.',
-        'Compact but considered — nothing wasted.',
-        'The bathtub alone justified the upgrade.',
-        'Quiet, dark, exactly what we needed.'
-    ])[1 + (b.id % 5)],
+        'Stunning views right from the window. ', 
+        'The design is minimalist yet incredibly comfortable. ', 
+        'Slept soundly. ', 
+        'A private sanctuary. ', 
+        'Amazing room amenities. ', 
+        'The bed was so plush. ', 
+        'Impeccable cleanliness. ', 
+        'Waking up here was a dream. '
+    ])[1 + (b.id % 8)] ||
+    (ARRAY[
+        'The atmosphere is purely relaxing.', 
+        'Flawless attention to detail.', 
+        'Loved the natural lighting.', 
+        'The bathroom was a spa in itself.', 
+        'Cannot wait to stay in this room again.', 
+        'Everything we needed was right there.', 
+        'So quiet and peaceful.', 
+        'The balcony was my favorite spot.'
+    ])[1 + ((b.id * 5) % 8)],
     70 + (random() * 25)::int
 FROM bookings b
 WHERE b.status = 'completed'
