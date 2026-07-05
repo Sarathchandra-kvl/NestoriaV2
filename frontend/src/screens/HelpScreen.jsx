@@ -15,7 +15,7 @@ export default function HelpScreen() {
 
       <div className="help-shell">
         {/* Section nav */}
-        <aside className="filters" style={{ alignSelf: 'start' }}>
+        <aside className="filters" style={{ alignSelf: 'start', position: 'sticky', top: 100 }}>
           <div className="filter-block" style={{ paddingTop: 0 }}>
             <div className="filter-title">Browse by topic</div>
             <div className="stack" style={{ '--gap': '8px' }}>
@@ -42,12 +42,15 @@ export default function HelpScreen() {
               <h2 className="h-2 mb-6">{g.title} questions</h2>
               <div className="stack" style={{ '--gap': '12px' }}>
                 {g.items.map((item) => (
-                  <details key={item.q} className="card-flat" style={{ padding: '18px 22px' }}>
+                  <details key={item.q} className="card-flat faq-item" style={{ padding: '18px 22px', transition: 'all 0.3s ease' }}>
                     <summary style={{
                       cursor: 'pointer', fontSize: 16, fontWeight: 500,
                       display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16,
                       listStyle: 'none',
-                    }}>
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = 'var(--accent)'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}
+                    >
                       <span>{item.q}</span>
                       <Icon name="plus" size={16} />
                     </summary>

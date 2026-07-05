@@ -41,11 +41,15 @@ export default function JournalPostScreen() {
   return (
     <article>
       {/* HERO BAND */}
-      <div style={{ position: 'relative', aspectRatio: '21/9', maxHeight: 540, overflow: 'hidden', background: 'var(--bg-inset)' }}>
-        <Photo hue={post.hue} src={post.src} alt={post.title} />
+      <div style={{ position: 'relative', height: 480, maxHeight: '55vh', overflow: 'hidden', background: 'var(--bg-inset)' }}>
+        <img
+          src={post.src}
+          alt={post.title}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%' }}
+        />
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.55) 100%)',
+          background: 'linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%)',
         }} />
         <div className="container-wide" style={{ position: 'absolute', inset: 'auto 0 36px 0' }}>
           <div className="dest-meta" style={{ color: 'rgba(255,255,255,0.85)', marginBottom: 12 }}>
@@ -101,16 +105,18 @@ export default function JournalPostScreen() {
               <h2 className="h-2">Three more from the journal.</h2>
             </div>
           </div>
-          <div className="grid-features-3">
+          <div className="journal-gif-grid" style={{ gridTemplateRows: '220px', gridTemplateColumns: 'repeat(3,1fr)' }}>
             {related.map((p) => (
-              <Link key={p.slug} to={`/journal/${p.slug}`} className="hcard" style={{ cursor: 'pointer' }}>
-                <div className="hcard-img" style={{ aspectRatio: '4/3' }}>
-                  <Photo hue={p.hue} src={p.src} alt={p.title} />
+              <Link key={p.slug} to={`/journal/${p.slug}`} className="journal-gif-card">
+                <div className="journal-gif-inner">
+                  <img className="journal-static" src={p.src} alt={p.title} />
+                  <img className="journal-animated" src={p.gif} alt={p.title} />
                 </div>
-                <div className="hcard-body">
-                  <div className="dest-meta">{p.dest.toUpperCase()} · {p.read.toUpperCase()} READ</div>
-                  <h3 className="hcard-name" style={{ fontSize: 20, marginTop: 6 }}>{p.title}</h3>
-                  <span className="hcard-link mt-3">Read →</span>
+                <div className="journal-gif-overlay">
+                  <div className="dest-meta mb-1" style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11 }}>
+                    {p.dest.toUpperCase()} · {p.read.toUpperCase()} READ
+                  </div>
+                  <div className="serif" style={{ fontSize: 16, lineHeight: 1.2, color: 'white', fontWeight: 500 }}>{p.title}</div>
                 </div>
               </Link>
             ))}

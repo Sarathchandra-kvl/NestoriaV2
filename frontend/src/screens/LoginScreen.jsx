@@ -54,18 +54,22 @@ export default function LoginScreen() {
   return (
     <div className="auth">
       <div className="auth-side">
-        <Photo hue="dusk" src="https://twsdesejcimvmrbopdwj.supabase.co/storage/v1/object/public/hotel-images/hotels/aravali-retreat/hero.jpg" alt="Aravali Retreat" />
+        <Photo hue="dusk" src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&auto=format&fit=crop" alt="Resort" />
         <div className="auth-quote">
           <span className="eyebrow" style={{ color: 'white', opacity: 0.85 }}>— From the journal</span>
-          <h2 className="h-2 mt-4" style={{ color: 'white' }}>"The best stays don't sell you anything. They just hand you a key and disappear."</h2>
-          <span className="mono">— Riya B., on The Marigold House</span>
+          <h2 className="h-2 mt-4" style={{ color: 'white' }}>"Hospitality is not about what is given, but what is felt when the door opens."</h2>
+          <span className="mono">— From the Journal, Vol. II</span>
         </div>
       </div>
 
-      <div className="auth-form-wrap">
-        <form className="auth-form" onSubmit={handleSubmit(onSubmit)}>
-          <div className="eyebrow mb-3">— {mode === 'login' ? 'Welcome back' : 'Create your account'}</div>
-          <h1 className="h-2 mb-6">{mode === 'login' ? 'Sign in to Nestoria.' : 'Two minutes, then you can plan.'}</h1>
+      <div className="auth-form-wrap" style={{ background: 'var(--bg-inset)', position: 'relative', overflow: 'hidden' }}>
+        {/* Subtle decorative gradient orb in the background of the form side */}
+        <div style={{ position: 'absolute', top: '-10%', right: '-10%', width: '50%', height: '50%', background: 'radial-gradient(circle, var(--accent-soft) 0%, transparent 70%)', opacity: 0.5, filter: 'blur(60px)', zIndex: 0 }} />
+        
+        <div className="card-flat fade-up" style={{ position: 'relative', zIndex: 1, padding: '48px', width: '100%', maxWidth: 460, background: 'rgba(255,255,255,0.7)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.5)', boxShadow: '0 24px 48px rgba(0,0,0,0.03)' }}>
+          <form className="auth-form" style={{ maxWidth: '100%' }} onSubmit={handleSubmit(onSubmit)}>
+          <div className="eyebrow mb-3">— {mode === 'login' ? 'Welcome back' : 'New to Nestoria'}</div>
+          <h1 className="h-2 mb-6">{mode === 'login' ? 'Sign in.' : 'Join a community of mindful travellers.'}</h1>
 
           <div className="auth-tabs">
             <button type="button" className={`auth-tab ${mode==='login' ? 'is-active' : ''}`}  onClick={() => { setMode('login');  setErr(null); }}>Sign in</button>
@@ -106,8 +110,8 @@ export default function LoginScreen() {
 
           {err && <p style={{ color: 'var(--danger)', fontSize: 13, marginBottom: 12 }}>{err}</p>}
 
-          <button className="btn btn-primary btn-lg" style={{ width: '100%' }} type="submit" disabled={pending}>
-            {pending ? '…' : mode === 'login' ? 'Sign in' : 'Create account'}
+          <button className="btn btn-primary btn-lg mt-6" style={{ width: '100%', borderRadius: 12 }} disabled={pending}>
+            {pending ? 'Please wait…' : (mode === 'login' ? 'Sign in' : 'Create account')}
           </button>
 
           <div className="row mt-4" style={{ gap: 12, alignItems: 'center' }}>
@@ -152,9 +156,10 @@ export default function LoginScreen() {
           </div>
 
           <p className="text-muted mt-6" style={{ fontSize: 12, textAlign: 'center' }}>
-            By continuing, you agree to our <Link to="/legal" style={{ borderBottom: '1px solid var(--line-strong)' }}>Terms</Link> and <Link to="/legal?tab=privacy" style={{ borderBottom: '1px solid var(--line-strong)' }}>Privacy Policy</Link>.
+            By continuing, you agree to our <Link to="/legal" style={{ borderBottom: '1px solid var(--line-strong)' }}>Terms</Link>.
           </p>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   );

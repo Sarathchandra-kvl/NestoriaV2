@@ -10,9 +10,9 @@ const WHY = [
 ];
 
 const STEPS = [
-  { n: 1, title: 'Apply',     body: 'Tell us about your property in a short form. We respond within a week with a yes, a not-yet, or a conversation.' },
-  { n: 2, title: 'Onboard',   body: 'Our editor visits (or arranges remote photography), writes the listing copy with you, and helps you set up rooms.' },
-  { n: 3, title: 'Go live',   body: 'Your listing publishes. You manage bookings, calendar, and pricing from the Host workspace — we handle payment.' },
+  { n: 1, title: 'Submission', body: 'Share the details of your property with us. Our editorial team reviews every application and responds within a week.' },
+  { n: 2, title: 'Curation',   body: 'We visit your property (or arrange specialized remote photography), craft your editorial listing, and prepare your digital presence.' },
+  { n: 3, title: 'Launch',     body: 'Your property goes live. You retain full control of bookings and pricing through our minimalist Host workspace.' },
 ];
 
 export default function BecomeHostScreen() {
@@ -25,26 +25,26 @@ export default function BecomeHostScreen() {
             <div className="fade-up">
               <div className="hero-eyebrow">
                 <span className="hero-eyebrow-line" />
-                <span className="eyebrow">For hosts</span>
+                <span className="eyebrow">Host with us</span>
               </div>
               <h1 className="h-display hero-title">
-                If you've built<br/>
-                <em>something good,</em><br/>
-                we'd like to meet you.
+                For properties<br/>
+                <em>with character,</em><br/>
+                and hosts with vision.
               </h1>
               <p className="hero-sub">
-                Nestoria works with independent hoteliers and homeowners who care about hospitality as a craft. No mass listings, no race to the bottom — just a small, well-photographed list of stays worth flying for.
+                We partner with independent hoteliers and homeowners who treat hospitality as an art form. We reject mass listings and algorithmic races to the bottom. We offer a curated collection of stays worth travelling for.
               </p>
               <div className="row mt-6" style={{ gap: 12, flexWrap: 'wrap' }}>
                 <Link to="/login?role=host" className="btn btn-accent btn-lg">
-                  Apply to host <Icon name="arrow-right" size={14} />
+                  Submit your property <Icon name="arrow-right" size={14} />
                 </Link>
-                <a href="#how" className="btn btn-ghost btn-lg">How it works</a>
+                <a href="#how" className="btn btn-ghost btn-lg">The process</a>
               </div>
             </div>
             <div className="fade-up d2">
               <div className="hero-image-frame">
-                <Photo hue="forest" src="https://twsdesejcimvmrbopdwj.supabase.co/storage/v1/object/public/hotel-images/hotels/house-of-cardamom/hero.jpg" alt="House of Cardamom" />
+                <Photo hue="forest" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=80&auto=format&fit=crop" alt="Resort" />
                 <div className="hero-photo-meta">
                   <div>
                     <div className="serif" style={{ fontSize: 22, lineHeight: 1.1 }}>House of Cardamom</div>
@@ -58,35 +58,35 @@ export default function BecomeHostScreen() {
         </div>
       </section>
 
-      {/* STATS */}
-      <section className="stats">
-        <div className="container-wide">
-          <div className="stats-grid">
-            <div><div className="stat-num">10%</div><div className="stat-label">Flat commission</div></div>
-            <div><div className="stat-num">4<span style={{fontSize:24,opacity:.5}}>%</span></div><div className="stat-label">Cancellation rate</div></div>
-            <div><div className="stat-num">24h</div><div className="stat-label">Avg payout time</div></div>
-            <div><div className="stat-num">4.8</div><div className="stat-label">Avg guest rating</div></div>
-          </div>
+      {/* STATS & WHY */}
+      <section className="section" style={{ position: 'relative', overflow: 'hidden', padding: '120px 0' }}>
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+            <Photo hue="ocean" src="https://images.unsplash.com/photo-1499696954203-b827e8574e0d?q=80&w=2000&auto=format&fit=crop" alt="Resort" style={{ width: '100%', height: '100%', objectFit: 'cover' }}/>
+            <div style={{ position: 'absolute', inset: 0, background: 'rgba(24, 18, 14, 0.75)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}/>
         </div>
-      </section>
 
-      {/* WHY */}
-      <section className="section">
-        <div className="container-wide">
+        <div className="container-wide relative" style={{ zIndex: 1, color: 'white' }}>
+          <div className="stats-grid mb-10" style={{ borderBottom: '1px solid rgba(255,255,255,0.15)', paddingBottom: 48 }}>
+            <div><div className="stat-num" style={{ color: 'white' }}>10%</div><div className="stat-label" style={{ color: 'rgba(255,255,255,0.7)' }}>Flat commission</div></div>
+            <div><div className="stat-num" style={{ color: 'white' }}>4<span style={{fontSize:24,opacity:.5}}>%</span></div><div className="stat-label" style={{ color: 'rgba(255,255,255,0.7)' }}>Cancellation rate</div></div>
+            <div><div className="stat-num" style={{ color: 'white' }}>24h</div><div className="stat-label" style={{ color: 'rgba(255,255,255,0.7)' }}>Avg payout time</div></div>
+            <div><div className="stat-num" style={{ color: 'white' }}>4.8</div><div className="stat-label" style={{ color: 'rgba(255,255,255,0.7)' }}>Avg guest rating</div></div>
+          </div>
+
           <div className="section-head">
             <div className="section-title">
-              <div className="eyebrow mb-3">— Why Nestoria</div>
-              <h2 className="h-1">Four reasons our hosts stay with us.</h2>
+              <div className="eyebrow mb-3" style={{ color: 'rgba(255,255,255,0.85)' }}>— The collective</div>
+              <h2 className="h-1" style={{ color: 'white' }}>Elevating independent hospitality.</h2>
             </div>
           </div>
-          <div className="grid-features-4">
+          <div className="grid-features-4 mt-8">
             {WHY.map((w) => (
-              <div key={w.title} className="card-flat" style={{ padding: 24 }}>
-                <span style={{ width: 40, height: 40, borderRadius: 10, background: 'var(--bg-inset)', color: 'var(--ink-2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Icon name={w.icon} size={18} />
+              <div key={w.title} className="card-flat" style={{ padding: 32, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'white' }}>
+                <span style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.1)', color: 'white', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name={w.icon} size={20} />
                 </span>
-                <h3 className="serif mt-4" style={{ fontSize: 20, lineHeight: 1.2 }}>{w.title}</h3>
-                <p className="text-muted mt-2" style={{ fontSize: 13, lineHeight: 1.55 }}>{w.body}</p>
+                <h3 className="serif mt-6" style={{ fontSize: 22, lineHeight: 1.2 }}>{w.title}</h3>
+                <p className="mt-3" style={{ fontSize: 14, lineHeight: 1.6, color: 'rgba(255,255,255,0.7)' }}>{w.body}</p>
               </div>
             ))}
           </div>
@@ -98,8 +98,8 @@ export default function BecomeHostScreen() {
         <div className="container-wide">
           <div className="section-head">
             <div className="section-title">
-              <div className="eyebrow mb-3">— How it works</div>
-              <h2 className="h-1">Three steps. About six weeks.</h2>
+              <div className="eyebrow mb-3">— Onboarding</div>
+              <h2 className="h-1">A seamless transition.</h2>
             </div>
           </div>
           <div className="grid-features-3">
@@ -119,13 +119,13 @@ export default function BecomeHostScreen() {
         <div className="container" style={{ maxWidth: 880, textAlign: 'center' }}>
           <div className="eyebrow mb-3">— From a host</div>
           <p className="serif" style={{ fontSize: 36, lineHeight: 1.25, color: 'var(--ink)', maxWidth: 760, margin: '0 auto' }}>
-            "Nestoria sends fewer guests than the bigger sites — and our reviews have never been better. The guests they send actually want to be here."
+            "The guests from Nestoria don't arrive with a checklist. They arrive seeking an experience, and they respect the space exactly as we do."
           </p>
           <div className="row mt-6" style={{ justifyContent: 'center', gap: 12 }}>
-            <span className="avatar">V</span>
+            <span className="avatar">A</span>
             <div style={{ textAlign: 'left' }}>
-              <div style={{ fontSize: 14, fontWeight: 500 }}>Vikram Singh</div>
-              <div className="text-muted" style={{ fontSize: 12 }}>The Marigold House, Udaipur · Host since 2024</div>
+              <div style={{ fontSize: 14, fontWeight: 500 }}>Ayesha Khan</div>
+              <div className="text-muted" style={{ fontSize: 12 }}>Kashmir Zenith Villa · Host since 2024</div>
             </div>
           </div>
         </div>
@@ -136,8 +136,8 @@ export default function BecomeHostScreen() {
         <div className="container-wide">
           <div className="card cta-card">
             <div>
-              <div className="eyebrow mb-3">— Ready when you are</div>
-              <h2 className="h-1" style={{ maxWidth: 580 }}>List your property in about an hour.</h2>
+              <div className="eyebrow mb-3">— Join us</div>
+              <h2 className="h-1" style={{ maxWidth: 580 }}>Become a founding host.</h2>
               <p className="section-sub mt-3" style={{ maxWidth: 480 }}>
                 Sign up, fill in the wizard, upload your photographs. We take it from there.
               </p>

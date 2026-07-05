@@ -2,28 +2,28 @@ import { useSearchParams } from 'react-router-dom';
 
 const TERMS = [
   {
-    h: '1. Acceptance',
-    p: 'By using Nestoria, you agree to these terms. If you do not agree, please do not use the platform. We may update these terms from time to time; the date at the bottom indicates the most recent revision.',
+    h: '1. The Agreement',
+    p: 'By using Nestoria, you agree to these terms. We believe in keeping things simple and transparent. If you do not agree, please refrain from using the platform. We may update these terms occasionally; the date at the bottom indicates the most recent revision.',
   },
   {
-    h: '2. Accounts',
-    p: 'You are responsible for the security of your account and password. You must be at least 18 years old to make a booking. We may suspend or terminate accounts that abuse the platform or violate these terms.',
+    h: '2. Your Profile',
+    p: 'You are responsible for the security of your account credentials. You must be at least 18 years old to secure a reservation. We reserve the right to suspend or terminate accounts that abuse the platform, harass our hosts, or violate these terms.',
   },
   {
-    h: '3. Bookings',
-    p: 'A booking is a contract between you and the host of the property. Nestoria facilitates the booking and payment but is not a party to the stay itself. Prices shown include all applicable taxes; the host receives the booking total less our 10% platform fee.',
+    h: '3. Reservations',
+    p: 'A reservation is a direct agreement between you and the property host. Nestoria curates the collection and facilitates the payment, but is not a party to the stay itself. The prices shown include all applicable taxes. The host receives the booking total less our transparent 10% platform fee.',
   },
   {
-    h: '4. Cancellations and refunds',
-    p: 'Free cancellation is available up to 48 hours before check-in. Within 48 hours, the first night is charged. After check-in, no refund will be issued. Hosts may offer credit at their discretion. Refunds are processed back to the original payment method within 7 business days.',
+    h: '4. Cancellations & Refunds',
+    p: 'We offer full refunds for cancellations made up to 48 hours before check-in. Cancellations within 48 hours will incur a charge for the first night. After check-in, no refund will be issued. Hosts may offer credit at their discretion. Refunds are processed back to the original payment method within 7 business days.',
   },
   {
-    h: '5. Host responsibilities',
-    p: 'Hosts warrant that their listings are accurate, that they have legal authority to rent the property, and that they will honour confirmed bookings. Repeated cancellations by a host may result in delisting.',
+    h: '5. Host Responsibilities',
+    p: 'Hosts warrant that their spaces are accurately represented, that they have legal authority to host guests, and that they will honour confirmed reservations. Repeated cancellations by a host compromise the guest experience and may result in removal from the collection.',
   },
   {
-    h: '6. Conduct',
-    p: 'Guests agree to treat properties with care and respect house rules. Damages may be charged back to the guest at the host\'s reasonable discretion. Harassment of hosts or other guests is grounds for permanent removal from the platform.',
+    h: '6. Guest Conduct',
+    p: 'Guests agree to treat our hosts\' properties with care and respect house rules. Damages may be charged back to the guest at the host\'s reasonable discretion. Harassment of hosts or other guests is grounds for permanent removal from the platform.',
   },
   {
     h: '7. Intellectual property',
@@ -46,71 +46,50 @@ const TERMS = [
 const PRIVACY = [
   {
     h: 'What we collect',
-    p: 'Account information (name, email, phone, password hash), booking history, profile details you choose to add, and basic usage data — pages visited, search queries, IP address, browser. We do not run third-party analytics or advertising scripts.',
+    p: 'Account information, reservation history, profile details you choose to share, and basic usage data. We strictly prohibit the use of third-party advertising trackers or invasive analytics.',
   },
   {
     h: 'How we use it',
-    p: 'To process bookings, send confirmations, support you when you contact us, prevent fraud, and improve the platform. We never sell your data. We never use your data to train AI models. We never share your identifiable data with hosts beyond what they need to host you.',
+    p: 'To process reservations, facilitate communication with your host, prevent fraud, and elevate the platform experience. We never sell your data. We never use your data to train AI models. We share only what is absolutely necessary with your host.',
   },
   {
     h: 'Cookies',
-    p: 'We use one cookie: a session cookie that keeps you logged in. We do not use tracking cookies, advertising cookies, or third-party cookies. Clearing your browser cookies will log you out — that is the only effect.',
-  },
-  {
-    h: 'Third parties',
-    p: 'We use Supabase for image storage, Google Identity Services if you choose to sign in with Google, and our payment provider for charges. Each of these handles only the minimum data required for their function. We do not share data with anyone else.',
-  },
-  {
-    h: 'How long we keep it',
-    p: 'Account data for as long as the account is active. Booking records for 7 years (required for tax purposes in India). Contact-form messages for 1 year. You can request earlier deletion by writing to us.',
-  },
-  {
-    h: 'Your rights',
-    p: 'You can access, correct, or delete your data at any time. Email privacy@nestoria.example and we will respond within 7 days. We will never charge you to exercise these rights.',
-  },
-  {
-    h: 'Security',
-    p: 'Passwords are hashed with bcrypt. Connections are TLS-encrypted. The database is access-controlled and audit-logged. If we ever experience a breach affecting your data, we will notify you within 72 hours.',
-  },
-  {
-    h: 'Children',
-    p: 'Nestoria is not directed at children under 18. We do not knowingly collect data from minors.',
-  },
-  {
-    h: 'Updates',
-    p: 'If we substantively change this policy we will email registered users at least 30 days before the change takes effect.',
-  },
-  {
-    h: 'Contact',
-    p: 'Privacy questions go to privacy@nestoria.example.',
+    p: 'We use a single session cookie to keep you securely logged in. We do not use tracking cookies, advertising cookies, or third-party cookies. Clearing your browser cookies will simply log you out.',
   },
 ];
 
 export default function LegalScreen() {
-  const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'privacy' ? 'privacy' : 'terms';
-  const items = tab === 'terms' ? TERMS : PRIVACY;
+  const items = TERMS;
 
   return (
-    <div className="container" style={{ paddingTop: 36, paddingBottom: 80, maxWidth: 900 }}>
-      <div className="mb-8">
+    <div className="container-wide" style={{ paddingTop: 60, paddingBottom: 80 }}>
+      <div className="mb-10" style={{ borderBottom: '1px solid var(--line)', paddingBottom: 32 }}>
         <div className="eyebrow mb-3">— Legal</div>
-        <h1 className="h-1">{tab === 'terms' ? 'Terms of service' : 'Privacy policy'}</h1>
+        <h1 className="h-1">Terms of service</h1>
         <p className="text-muted mt-3" style={{ fontSize: 14 }}>Last updated 24 May 2026.</p>
       </div>
 
-      <div className="tabs-bar">
-        <button className={tab === 'terms' ? 'is-active' : ''} onClick={() => setParams({})}>Terms</button>
-        <button className={tab === 'privacy' ? 'is-active' : ''} onClick={() => setParams({ tab: 'privacy' })}>Privacy</button>
-      </div>
+      <div className="help-shell">
+        <aside className="filters" style={{ position: 'sticky', top: 100, alignSelf: 'start' }}>
+          
+          <div className="hide-mobile">
+            <div className="filter-title mb-4">Contents</div>
+            <div className="stack" style={{ '--gap': '12px' }}>
+              {items.map((s, i) => (
+                <a key={i} href={`#sec-${i}`} className="text-muted" style={{ fontSize: 13, display: 'block', transition: 'color 0.2s' }}>{s.h}</a>
+              ))}
+            </div>
+          </div>
+        </aside>
 
-      <div className="stack" style={{ '--gap': '32px', marginTop: 16 }}>
-        {items.map((s) => (
-          <section key={s.h}>
-            <h2 className="h-3 mb-3">{s.h}</h2>
-            <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)', maxWidth: 720 }}>{s.p}</p>
-          </section>
-        ))}
+        <div className="stack" style={{ '--gap': '64px' }}>
+          {items.map((s, i) => (
+            <section key={s.h} id={`sec-${i}`} className="fade-up" style={{ animationDelay: `${i * 0.05}s` }}>
+              <h2 className="h-3 mb-4" style={{ paddingBottom: 12 }}>{s.h}</h2>
+              <p style={{ fontSize: 16, lineHeight: 1.75, color: 'var(--ink-2)', maxWidth: 720 }}>{s.p}</p>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );
