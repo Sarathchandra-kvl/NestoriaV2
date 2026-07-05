@@ -69,3 +69,9 @@ INSERT INTO hotel_images (hotel_id, url, position, caption) SELECT id, 'https://
 UPDATE rooms SET image_url = 'https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/521331465.jpg?k=a6cf60dbe181bf12adf1912b607eba51c7d28307f2c02761cccddf83059deb17&o=&s=1024x' WHERE hotel_id = (SELECT id FROM hotels WHERE slug = 'ooty-lodge') AND type = 'Earth Cabin';
 UPDATE rooms SET image_url = 'https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/521331270.jpg?k=4d9249160ce44d073bae3b84781da727785db443ad87074e87048532c5bc05e4&o=&s=1024x' WHERE hotel_id = (SELECT id FROM hotels WHERE slug = 'ooty-lodge') AND type = 'Indigo Suite';
 
+UPDATE hotels SET hero_image_url = 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2940&auto=format&fit=crop' WHERE slug = 'casa-pamparo';
+UPDATE hotels SET hero_image_url = 'https://images.unsplash.com/photo-1542640244-7667286d9a10?q=80&w=2940&auto=format&fit=crop' WHERE slug = 'house-of-cardamom';
+UPDATE hotels SET hero_image_url = 'https://images.unsplash.com/photo-1582647509711-c8aa8a8bde72?q=80&w=2940&auto=format&fit=crop' WHERE slug = 'marigold-house';
+UPDATE hotels SET hero_image_url = 'https://images.unsplash.com/photo-1544413660-299165566b1d?q=80&w=2940&auto=format&fit=crop' WHERE slug = 'silk-route-inn';
+UPDATE hotels SET hero_image_url = 'https://images.unsplash.com/photo-1621213032599-2a9db362ce58?q=80&w=2940&auto=format&fit=crop' WHERE slug = 'postcard-munnar';
+UPDATE hotels SET hero_image_url = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2940&auto=format&fit=crop' WHERE slug = 'indigo-lodge';
