@@ -1,9 +1,9 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { useTheme } from './hooks/useTheme.js';
 import { useTweaks } from './hooks/useTweaks.js';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
-import TweaksPanel from './components/TweaksPanel.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 import HomeScreen        from './screens/HomeScreen.jsx';
@@ -24,6 +24,32 @@ import LegalScreen       from './screens/LegalScreen.jsx';
 import BecomeHostScreen  from './screens/BecomeHostScreen.jsx';
 import NotFoundScreen    from './screens/NotFoundScreen.jsx';
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      // Need a slight delay to ensure the page has rendered before scrolling
+      setTimeout(() => {
+        const id = hash.replace('#', '');
+        const element = document.getElementById(id);
+        if (element) {
+          // Adjust for header height (usually ~70px)
+          const headerOffset = 80;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      }, 50);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+  return null;
+}
+
 export default function App() {
   const [theme, setTheme]   = useTheme();
   const [tweaks, setTweak]  = useTweaks(theme);
@@ -31,6 +57,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="app">
+        <ScrollToTop />
         <Header theme={theme} setTheme={setTheme} />
         <main className="main">
           <Routes>
@@ -57,8 +84,7 @@ export default function App() {
             <Route path="*"                element={<NotFoundScreen />} />
           </Routes>
         </main>
-        <Footer />
-        <TweaksPanel tweaks={tweaks} setTweak={setTweak} />
+        <Footer theme={theme} />
       </div>
     </BrowserRouter>
   );

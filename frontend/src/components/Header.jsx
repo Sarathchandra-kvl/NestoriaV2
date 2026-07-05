@@ -38,8 +38,8 @@ export default function Header({ theme, setTheme }) {
     <>
       <header className="header">
         <div className="container-wide header-inner">
-          <Link to="/" className="logo" aria-label="Nestoria home">
-            <span className="logo-mark">Nestoria<span className="logo-dot" /></span>
+          <Link to="/" className="logo" aria-label="Nestoria home" style={{ display: 'flex', alignItems: 'center' }}>
+            <img src={theme === 'dark' ? '/logo.png' : '/logo-light.png'} alt="Nestoria Logo" style={{ height: '64px', width: 'auto', transform: 'translate(12px, -6px)' }} />
           </Link>
 
           <nav className="nav-links" aria-label="Primary">
@@ -91,7 +91,7 @@ export default function Header({ theme, setTheme }) {
           <div className="mobile-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
           <aside id="mobile-nav" className="mobile-drawer" role="dialog" aria-label="Menu">
             <div className="mobile-drawer-head">
-              <span className="logo-mark">Nestoria<span className="logo-dot" /></span>
+              <img src={theme === 'dark' ? '/logo.png' : '/logo-light.png'} alt="Nestoria Logo" style={{ height: '48px', width: 'auto', transform: 'translate(8px, -4px)' }} />
               <button
                 type="button"
                 className="mobile-drawer-close"

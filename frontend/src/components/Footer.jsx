@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 
-export default function Footer() {
+export default function Footer({ theme }) {
   return (
     <footer className="footer">
       <div className="container-wide">
         <div className="footer-grid">
           <div className="footer-brand">
-            <span className="logo-mark">Nestoria<span className="logo-dot" /></span>
+            <Link to="/" aria-label="Nestoria home" style={{ display: 'flex', alignItems: 'center', marginLeft: '-12px' }}>
+              <img src={theme === 'dark' ? '/logo-light.png' : '/logo.png'} alt="Nestoria Logo" style={{ height: '56px', width: 'auto' }} />
+            </Link>
             <p>A curated collection of stays for travellers who notice the details.</p>
           </div>
           <div className="footer-col">
@@ -29,7 +31,6 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Legal</h4>
             <Link to="/legal">Terms</Link>
-            <Link to="/legal?tab=privacy">Privacy</Link>
           </div>
         </div>
         <div className="footer-bottom">
